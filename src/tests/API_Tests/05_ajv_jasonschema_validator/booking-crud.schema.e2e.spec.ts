@@ -18,11 +18,11 @@ test.describe("@e2e @P0 Level 3 - Booking lifecycle (BookingApi fixture)", () =>
     let bookingId: number;
 
     test("create a booking-validate JSONSchema response", async ({ bookingApi }) => {
-        const payload= buildBookingFromGenerator({firstname: 'E2E', lastname: 'Journey'});
-        const response= await bookingApi.createBooking(payload);
-        const{bookingid, booking}= response;
+        const payload = buildBookingFromGenerator({ firstname: 'E2E', lastname: 'Journey' });
+        const response = await bookingApi.createBooking(payload);
+        const { bookingid, booking } = response;
 
-        const isValid= validateCreateBooking(response);
+        const isValid = validateCreateBooking(response);
         expect(isValid, ajv.errorsText(validateCreateBooking.errors)).toBe(true);
 
         expect(bookingid).toBeGreaterThan(0);
@@ -35,7 +35,6 @@ test.describe("@e2e @P0 Level 3 - Booking lifecycle (BookingApi fixture)", () =>
         const checkin = JSONPath({ path: '$.booking.bookingdates.checkin', json: response, wrap: false });
         const checkout = JSONPath({ path: '$.booking.bookingdates.checkout', json: response, wrap: false });
         const additionalneeds = JSONPath({ path: '$.booking.additionalneeds', json: response, wrap: false });
-
 
         expect(firstname).toBe(payload.firstname);
         expect(lastname).toBe(payload.lastname);
